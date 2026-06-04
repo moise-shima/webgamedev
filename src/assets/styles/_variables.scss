@@ -1,0 +1,72 @@
+// Typography
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+$font-hud: 'Orbitron', sans-serif;
+$font-body: 'Rajdhani', sans-serif;
+
+// Colors - Synthwave / Cyberpunk Palette
+$color-bg-dark: #0a051b;
+$color-bg-panel: rgba(18, 10, 36, 0.65);
+$color-primary: #ff007f; // Hot Pink
+$color-secondary: #00ffff; // Neon Cyan
+$color-accent: #7000ff; // Deep Neon Purple
+$color-text: #ffffff;
+$color-text-muted: #8b85a3;
+
+// Game State Colors
+$color-health-full: #00ff66;
+$color-health-warning: #ffcc00;
+$color-health-low: #ff3333;
+
+// Interface Tokens
+$border-radius: 12px;
+$transition-speed: 0.3s;
+$glow-pink: 0 0 10px rgba(255, 0, 127, 0.6);
+$glow-cyan: 0 0 10px rgba(0, 255, 255, 0.6);
+
+// Mixins
+@mixin glass-panel {
+  background: $color-bg-panel;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $border-radius;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+@mixin glow-shadow($color) {
+  box-shadow: 0 0 15px rgba($color, 0.4), inset 0 0 15px rgba($color, 0.2);
+}
+
+@mixin neon-text($color) {
+  text-shadow: 0 0 8px rgba($color, 0.8), 0 0 20px rgba($color, 0.4);
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin btn-style($color) {
+  background: rgba($color, 0.15);
+  border: 1px solid $color;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: $font-hud;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all $transition-speed ease;
+  box-shadow: 0 0 5px rgba($color, 0.2);
+
+  &:hover {
+    background: $color;
+    box-shadow: 0 0 15px rgba($color, 0.6);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
